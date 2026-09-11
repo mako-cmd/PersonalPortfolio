@@ -1,16 +1,12 @@
+import { Tabs } from "@base-ui/react/tabs";
 import * as React from 'react'
 import { styled } from '@mui/system'
-import Tabs from '@mui/base/Tabs'
-import TabsList from '@mui/base/TabsList'
-import TabPanel from '@mui/base/TabPanel'
-import { buttonClasses } from '@mui/base/Button'
-import Tab, { tabClasses } from '@mui/base/Tab'
 import WebDevelopment from './ContentTabs/WebDevelopment'
 import UnderConstruction from './ContentTabs/UnderConstruction'
 
 let Styled_Tabs = () => {
   return (
-    <Tabs
+    <Tabs.Root
       style={{
         display: 'flex',
         flexDirection: 'column',
@@ -32,7 +28,7 @@ let Styled_Tabs = () => {
       <StyledTabPanel value={3}>
         <UnderConstruction />
       </StyledTabPanel>
-    </Tabs>
+    </Tabs.Root>
   )
 }
 
@@ -62,7 +58,7 @@ const grey = {
   900: '#24292f'
 }
 
-const StyledTab = styled(Tab)`
+const StyledTab = styled(Tabs.Tab)`
   font-family: IBM Plex Sans, sans-serif;
   color: #44493a;
   cursor: pointer;
@@ -82,18 +78,18 @@ const StyledTab = styled(Tab)`
     background-color: #dddddd;
   }
 
-  &.${tabClasses.selected} {
+  &[data-active] {
     background-color: white;
     color: #44493a;
   }
 
-  &.${buttonClasses.disabled} {
+  &[data-disabled] {
     opacity: 0.5;
     cursor: not-allowed;
   }
 `
 
-const StyledTabPanel = styled(TabPanel)`
+const StyledTabPanel = styled(Tabs.Panel)`
   width: 80vw;
   font-family: IBM Plex Sans, sans-serif;
   font-size: 0.875rem;
@@ -102,7 +98,7 @@ const StyledTabPanel = styled(TabPanel)`
   place-items: center;
 `
 
-const StyledTabsList = styled(TabsList)(
+const StyledTabsList = styled(Tabs.List)(
   ({ theme }) => `
   width: auto;
   min-width: 400px;
