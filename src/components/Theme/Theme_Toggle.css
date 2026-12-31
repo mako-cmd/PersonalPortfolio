@@ -1,9 +1,9 @@
-/* Lines up with the middle of the navbar, and follows it when it shrinks */
+/* Always on screen, the same distance from the top and right edges */
 .theme-toggle {
   position: fixed;
   z-index: 30;
-  top: 4.5rem;
-  right: 1.25rem;
+  top: 1rem;
+  right: 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,10 +16,6 @@
   transition: top 350ms ease, color 150ms ease;
 }
 
-.navbar.scrolled + .theme-toggle {
-  top: 1.25rem;
-}
-
 .theme-toggle:hover {
   color: rgb(8, 145, 178);
 }
@@ -29,16 +25,10 @@
   outline-offset: 2px;
 }
 
-/* The navbar fills the top row on phones, so sit under it and scroll away */
+/* An open navbar fills the top row on phones, so sit under it until it closes */
 @media (max-width: 640px) {
-  .theme-toggle,
-  .navbar.scrolled + .theme-toggle {
-    position: absolute;
+  .navbar:not(.collapsed) + .theme-toggle {
     top: 5.25rem;
-    right: 1rem;
-    width: 2.75rem;
-    height: 2.75rem;
-    transition: none;
   }
 }
 
