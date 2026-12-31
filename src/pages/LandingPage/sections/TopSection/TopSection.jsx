@@ -32,17 +32,17 @@ const TopSection = () => {
         <div className=' flex flex-col md:place-content-center place-content-end p-4 place-items-center lg:text-7xl text-3xl  font-extralight '>
           <h1>Hi there,</h1>
           <h1>my name is Mako.</h1>
-          <h1>I write software.</h1>
+          <h1>I work in IT.</h1>
           <div className='flex md:text-xl text-base pt-4 mt-4 text-center md:gap-4 gap-1'>
             <span className='flex place-items-center grow'>
               Tech Enthusiast
             </span>
             <span className='flex place-items-center grow'>|</span>
             <span className='flex place-items-center grow'>
-              Software Development
+              Managed Services
             </span>
             <span className='flex place-items-center grow'>|</span>
-            <span className='flex place-items-center grow'>Electronics</span>
+            <span className='flex place-items-center grow'>Networking</span>
           </div>
         </div>
         <div className=' flex flex-col md:place-content-center place-content-start p-4 place-items-center md:mt-10 gap-10'>

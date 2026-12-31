@@ -17,6 +17,36 @@
   transform: scale(1.1);
 }
 
+/*The timeline lays its own layer over each dot, z-index keeps ours reachable*/
+.timeline-dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 3px solid orange;
+  border-radius: 50%;
+  background-color: white;
+  cursor: help;
+}
+
+.timeline-dot.current {
+  border-color: #16a34a;
+}
+
+/*Makes the dot easier to hit with a mouse or finger*/
+.timeline-dot::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+
+.timeline-dot:focus-visible {
+  outline: 2px solid rgb(8, 145, 178);
+  outline-offset: 3px;
+}
+
 .timeline-writeup {
   transition: 0.3s ease-in-out all;
 }

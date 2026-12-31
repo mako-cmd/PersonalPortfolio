@@ -16,10 +16,11 @@ const Introduction = () => {
           <div className='flex place-content-center place-items-center lg:text-3xl text-xl overflow-hidden flex-col  font-extralight text-center md:p-12'>
             <SectionHeader Title={'Hey There!'} />
             <p className=' pt-4'>
-              My name is Makomborero but I go by Mako for short. I graduated
-              last year as an engineer from RMIT University. I am now looking to
-              kick start my career in software development. Scroll further to
-              have a look at some of my work.
+              My name is Makomborero but I go by Mako for short. I
+              studied engineering at RMIT University and now work as a Technical
+              Engineer at DFNCE in Melbourne. I look after servers, storage and
+              networks, and write software to automate the repetitive parts.
+              Scroll further to have a look at some of my work.
             </p>
             <p className=' mt-2 w-full'>
               <div className=' text-lg w-fit flex place-content-start place-items-center overflow-auto  flex-wrap'>

@@ -6,8 +6,8 @@ let WebDevelopment = () => {
       <PanelItem
         imgUrL='helpdesk.webp'
         title='Agentic Helpdesk Tool'
-        summary='An AI agent that prepares helpdesk work for a person to approve.'
-        description='A review console that sits on top of a helpdesk ticket queue. An AI agent built on the Claude API reads each ticket, answers questions about it and drafts the next steps: replies, notes and field updates. Nothing is sent or changed until a person approves it, and the agent learns from the corrections. Built with Node.js, SQLite and plain JS. The picture uses sample data.'
+        summary='An AI agent for Salesforce Service Console.'
+        description='DFNCE is a start-up with more work than hands, so I built this tool with the help of Claude as a force multiplier. It wraps around Salesforce Service Console, the Salesforce workspace for support tickets. An AI agent built on the Claude API scans the helpdesk, triages new tickets and changes to existing ones, and drafts the next steps: replies, notes and field updates. Nothing it drafts is sent or changed until a person approves it, and the agent learns from the feedback I give it. I can also ask about tickets, or act on one or several at once, in plain language with zero clicks. Built with Node.js, SQLite and plain JS. The picture uses sample data.'
       />
       <PanelItem
         imgUrL='ToDoList.png'

@@ -3,7 +3,7 @@ import { Tooltip } from 'antd'
 
 //A word with an explanation on hover, tap or keyboard focus
 //A tap already counts as hover and focus, adding click would close it again
-const Term = ({ children, meaning }) => {
+const Term = ({ children, meaning, className = 'blog-term', label }) => {
   const [open, setOpen] = useState(false)
   const termRef = useRef(null)
 
@@ -27,7 +27,12 @@ const Term = ({ children, meaning }) => {
       open={open}
       onOpenChange={setOpen}
     >
-      <button ref={termRef} type='button' className='blog-term'>
+      <button
+        ref={termRef}
+        type='button'
+        className={className}
+        aria-label={label}
+      >
         {children}
       </button>
     </Tooltip>

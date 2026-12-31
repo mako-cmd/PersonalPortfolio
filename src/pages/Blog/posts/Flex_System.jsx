@@ -1,5 +1,5 @@
 import Blog_Post from '../Blog_Post'
-import Term from '../Term'
+import Term from '../../../components/Term'
 import Photos from '../Photos'
 import Storage_Paths from './Storage_Paths'
 
