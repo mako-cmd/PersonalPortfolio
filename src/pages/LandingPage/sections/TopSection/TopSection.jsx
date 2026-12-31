@@ -52,6 +52,7 @@ const TopSection = () => {
             className='  btn w-80 text-2xl p-10 bg-cyan-600 flex gap-2 place-content-center place-items-center shadow-lg hover:scale-105 backdrop-blur-md active:scale-100'
             style={{
               background: 'rgba(8,145,178,0.5)',
+              color: 'var(--heading)',
               borderRadius: '100px',
               transition: 'transform 100ms ease-in-out',
               outline: 'none'
@@ -66,6 +67,7 @@ const TopSection = () => {
             className='  btn w-80 text-2xl p-10 bg-cyan-600 flex gap-2 place-content-center place-items-center shadow-lg hover:scale-105 backdrop-blur-md active:scale-100'
             style={{
               background: 'rgba(8,145,178,0.5)',
+              color: 'var(--heading)',
               borderRadius: '100px',
               transition: 'transform 100ms ease-in-out',
               outline: 'none'

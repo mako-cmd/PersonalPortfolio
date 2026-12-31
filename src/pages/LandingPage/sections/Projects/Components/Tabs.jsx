@@ -37,35 +37,9 @@ let Styled_Tabs = () => {
   )
 }
 
-const blue = {
-  50: '#F0F7FF',
-  100: '#C2E0FF',
-  200: '#80BFFF',
-  300: '#66B2FF',
-  400: '#3399FF',
-  500: '#007FFF',
-  600: '#0072E5',
-  700: '#0059B2',
-  800: '#004C99',
-  900: '#003A75'
-}
-
-const grey = {
-  50: '#f6f8fa',
-  100: '#eaeef2',
-  200: '#d0d7de',
-  300: '#afb8c1',
-  400: '#8c959f',
-  500: '#6e7781',
-  600: '#57606a',
-  700: '#424a53',
-  800: '#32383f',
-  900: '#24292f'
-}
-
 const StyledTab = styled(Tabs.Tab)`
   font-family: IBM Plex Sans, sans-serif;
-  color: #44493a;
+  color: var(--tab-text);
   cursor: pointer;
   font-size: 0.875rem;
   font-weight: bold;
@@ -80,12 +54,12 @@ const StyledTab = styled(Tabs.Tab)`
   transition: all 0.3s;
 
   &:hover {
-    background-color: #dddddd;
+    background-color: var(--inset-hover);
   }
 
   &[data-active] {
-    background-color: white;
-    color: #44493a;
+    background-color: var(--surface);
+    color: var(--tab-text);
   }
 
   &[data-disabled] {
@@ -109,27 +83,23 @@ const StyledTabPanel = styled(Tabs.Panel)`
   place-items: center;
 `
 
-const StyledTabsList = styled(Tabs.List)(
-  ({ theme }) => `
+const StyledTabsList = styled(Tabs.List)`
   width: auto;
   min-width: 400px;
   padding: 0 50px 0 50px; 
-  background-color: rgb(229 231 235);
+  background-color: var(--inset);
   border-radius: 100px;
   margin-bottom: 4rem;
   display: flex;
   align-items: center;
   justify-content: center;
   align-content: space-between;
-  box-shadow: 0px 4px 8px ${
-    theme.palette.mode === 'dark' ? grey[900] : grey[200]
-  };
+  box-shadow: 0px 4px 8px var(--tab-shadow);
 
   @media (max-width: 600px) {
     min-width: 0;
     padding: 0 14px;
   }
-  `
-)
+`
 
 export default Styled_Tabs

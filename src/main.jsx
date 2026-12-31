@@ -5,6 +5,7 @@ import ErrorPage from './pages/ErrorPage/ErrorPage'
 import App from './pages/App/App'
 import Landing_Page from './pages/LandingPage/Landing_Page'
 import Flex_System from './pages/Blog/posts/Flex_System'
+import './theme.css'
 
 const router = createBrowserRouter([
   {

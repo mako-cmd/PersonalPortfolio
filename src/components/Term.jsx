@@ -23,7 +23,7 @@ const Term = ({ children, meaning, className = 'blog-term', label }) => {
     <Tooltip
       title={meaning}
       trigger={['hover', 'focus']}
-      color='#1f2937'
+      color='#334155'
       open={open}
       onOpenChange={setOpen}
     >

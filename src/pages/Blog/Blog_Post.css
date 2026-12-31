@@ -7,18 +7,18 @@
   max-width: 48rem;
   margin: 0 auto;
   padding: 4rem;
-  background-color: white;
+  background-color: var(--surface);
   border-radius: 20px;
   font-size: 1.125rem;
   line-height: 1.75;
-  color: #1f2937;
+  color: var(--text);
 }
 
 .blog-post h1 {
   font-size: 2.75rem;
   font-weight: 600;
   line-height: 1.15;
-  color: black;
+  color: var(--heading);
   text-wrap: balance;
 }
 
@@ -33,7 +33,7 @@
   padding-bottom: 1.5rem;
   border-bottom: 8px solid rgba(8, 145, 178, 0.5);
   font-size: 1rem;
-  color: #4b5563;
+  color: var(--muted);
 }
 
 .blog-post > img {
@@ -47,7 +47,7 @@
   font-size: 1.75rem;
   font-weight: 600;
   line-height: 1.25;
-  color: black;
+  color: var(--heading);
   text-wrap: balance;
 }
 
@@ -66,7 +66,7 @@
 }
 
 .blog-post a {
-  color: #0e7490;
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -84,7 +84,7 @@
 }
 
 .blog-term {
-  text-decoration: underline dotted #0e7490;
+  text-decoration: underline dotted var(--link);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
   cursor: help;
@@ -98,7 +98,7 @@
 .blog-post footer {
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #d1d5db;
+  border-top: 1px solid var(--line);
 }
 
 /* Wide tables scroll on their own instead of stretching the page */
@@ -127,7 +127,7 @@
 .blog-table th,
 .blog-table td {
   padding: 0.6rem 1rem 0.6rem 0;
-  border-bottom: 1px solid #d1d5db;
+  border-bottom: 1px solid var(--line);
   text-align: right;
   white-space: nowrap;
 }
@@ -144,7 +144,7 @@
 
 .blog-table tr.picked {
   font-weight: 600;
-  color: #0e7490;
+  color: var(--link);
 }
 
 /* Tables of words wrap and line up on the left, unlike tables of numbers */
@@ -175,20 +175,20 @@
 }
 
 .blog-diagram rect {
-  fill: #f3f4f6;
-  stroke: #9ca3af;
+  fill: var(--box);
+  stroke: var(--box-line);
 }
 
 .blog-diagram text {
   font-size: 14px;
-  fill: #111827;
+  fill: var(--heading);
   text-anchor: middle;
 }
 
 .blog-diagram text.note,
 .blog-diagram text.speed {
   font-size: 12px;
-  fill: #4b5563;
+  fill: var(--muted);
 }
 
 .blog-diagram path {
@@ -197,11 +197,11 @@
 }
 
 .blog-diagram .side-a path {
-  stroke: #0e7490;
+  stroke: var(--link);
 }
 
 .blog-diagram .side-b path {
-  stroke: #c2570c;
+  stroke: var(--side-b);
 }
 
 .blog-bars {
@@ -219,12 +219,12 @@
   display: block;
   height: 1.5rem;
   margin-bottom: 0.9rem;
-  background-color: #9ca3af;
+  background-color: var(--bar);
   border-radius: 4px;
 }
 
 .blog-bars span.bar.after {
-  background-color: #0e7490;
+  background-color: var(--bar-after);
 }
 
 .blog-photos {
@@ -253,7 +253,7 @@
   margin-top: 0.5rem;
   font-size: 0.9375rem;
   line-height: 1.4;
-  color: #4b5563;
+  color: var(--muted);
 }
 
 @media (max-width: 640px) {

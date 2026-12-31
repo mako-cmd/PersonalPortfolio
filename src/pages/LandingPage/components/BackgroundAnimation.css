@@ -24,9 +24,9 @@
 }
 
 .wave-start {
-  stop-color: #ffffff;
+  stop-color: var(--wave-start);
 }
 
 .wave-end {
-  stop-color: #d3f1f8;
+  stop-color: var(--wave-end);
 }

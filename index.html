@@ -7,6 +7,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="/styles/build.css" rel="stylesheet">
     <title>Mako.Dev</title>
+    <script>
+      //Picks light or dark before anything draws
+      ;(() => {
+        let saved = null
+        try {
+          saved = localStorage.getItem('theme')
+        } catch {}
+        const system = matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme =
+          saved ?? (system ? 'dark' : 'light')
+      })()
+    </script>
   </head>
 
   <body style="overflow-x: hidden;">

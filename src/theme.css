@@ -1,0 +1,62 @@
+/* Every colour that changes between light and dark lives here */
+:root {
+  color-scheme: light;
+  --page: #e5e7eb;
+  --surface: #ffffff;
+  --inset: #e5e7eb;
+  --inset-hover: #dddddd;
+  --heading: #000000;
+  --text: #1f2937;
+  --muted: #4b5563;
+  --tab-text: #44493a;
+  --line: #d1d5db;
+  --link: #0e7490;
+  --side-b: #c2570c;
+  --box: #f3f4f6;
+  --box-line: #9ca3af;
+  --bar: #9ca3af;
+  --bar-after: #0e7490;
+  --nav-shadow: rgba(128, 128, 128, 0.29);
+  --tab-shadow: #d0d7de;
+  --scrollbar: #cbcbcb;
+  --scrollbar-hover: #909090;
+  --wave-start: #ffffff;
+  --wave-end: #d3f1f8;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0b1220;
+  --surface: #172033;
+  --inset: #28344a;
+  --inset-hover: #34425c;
+  --heading: #f8fafc;
+  --text: #dbe2ec;
+  --muted: #a8b3c4;
+  --tab-text: #dbe2ec;
+  --line: #3a4760;
+  --link: #67d4ea;
+  --side-b: #fb923c;
+  --box: #28344a;
+  --box-line: #64748b;
+  --bar: #64748b;
+  --bar-after: #22a7c4;
+  --nav-shadow: rgba(0, 0, 0, 0.55);
+  --tab-shadow: rgba(0, 0, 0, 0.35);
+  --scrollbar: #475569;
+  --scrollbar-hover: #64748b;
+  --wave-start: #14263c;
+  --wave-end: #0f5e75;
+}
+
+body {
+  color: var(--heading);
+}
+
+:root[data-theme='dark'] body {
+  background-color: var(--page);
+}
+
+.app {
+  background-color: var(--page);
+}

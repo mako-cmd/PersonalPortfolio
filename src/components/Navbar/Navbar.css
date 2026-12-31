@@ -20,9 +20,9 @@ html {
   align-items: center;
   max-width: calc(100vw - 1rem);
   padding: var(--pad);
-  background-color: white;
+  background-color: var(--surface);
   border-radius: 100px;
-  box-shadow: 0 0 14px 4px rgba(128, 128, 128, 0.29);
+  box-shadow: 0 0 14px 4px var(--nav-shadow);
   transition: top var(--speed) ease, padding var(--speed) ease;
 }
 

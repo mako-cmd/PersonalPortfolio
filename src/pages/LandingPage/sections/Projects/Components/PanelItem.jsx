@@ -35,7 +35,7 @@ let PanelItem = ({
     <>
       <div
         onClick={openModal}
-        className='panel-item relative bg-white '
+        className='panel-item relative '
         style={{
           width: panelWidth ?? null,
           height: panelHeight ?? null,
