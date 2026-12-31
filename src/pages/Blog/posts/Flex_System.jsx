@@ -87,9 +87,14 @@ const Flex_System = () => {
       />
       <p>
         I audited the old cluster first to establish the load a replacement had
-        to carry, then checked the Lenovo hardware against it. The chassis met
-        the minimum requirements for ESXi 8 but needed upgrades before it could
-        run production.
+        to carry, then checked the Lenovo hardware against it. I also checked
+        Broadcom's compatibility matrix, the official list of hardware that each
+        ESXi release supports. It confirmed that both the SN550 v1 and v2 blades
+        were officially supported on ESXi 8.
+      </p>
+      <p>
+        The chassis met the minimum requirements for ESXi 8 but needed upgrades
+        before it could run production.
       </p>
       <p>
         The chassis fell short on CPU, security, firmware and network. Its storage
