@@ -227,6 +227,35 @@
   background-color: #0e7490;
 }
 
+.blog-photos {
+  display: grid;
+  gap: 1.5rem 1rem;
+  margin-top: 1.75rem;
+}
+
+.blog-photos.pair {
+  grid-template-columns: 1fr 1fr;
+}
+
+.blog-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.blog-photos.pair img {
+  aspect-ratio: 1;
+}
+
+.blog-photos figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: #4b5563;
+}
+
 @media (max-width: 640px) {
   .blog-page {
     padding: 7rem 0.75rem 3rem;

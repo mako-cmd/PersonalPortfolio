@@ -1,5 +1,6 @@
 import Blog_Post from '../Blog_Post'
 import Term from '../Term'
+import Photos from '../Photos'
 import Storage_Paths from './Storage_Paths'
 
 //Client work: keep the employer, sites, hostnames and addresses out of this
@@ -75,6 +76,15 @@ const Flex_System = () => {
         because its ThinkSystem SN550 blades were a newer generation than the
         production blades.
       </p>
+      <Photos
+        photos={[
+          {
+            src: '/blog/chassis-spare.webp',
+            alt: 'Rear of a Lenovo Flex System chassis on a wooden pallet, showing its fans, power supplies and switches',
+            caption: 'The spare chassis from the rear, before it was installed'
+          }
+        ]}
+      />
       <p>
         I audited the old cluster first to establish the load a replacement had
         to carry, then checked the Lenovo hardware against it. The chassis met
@@ -341,6 +351,30 @@ const Flex_System = () => {
         The team reviewed the design in November 2025. After that we racked,
         cabled and powered on the chassis.
       </p>
+      <Photos
+        photos={[
+          {
+            src: '/blog/chassis-wrapped.webp',
+            alt: 'Boxes strapped and wrapped in clear film on a wooden pallet',
+            caption: 'The hardware wrapped for transport'
+          },
+          {
+            src: '/blog/chassis-unpacked.webp',
+            alt: 'The chassis on foam packing, seen from the rear',
+            caption: 'The chassis unpacked'
+          },
+          {
+            src: '/blog/rack-front.webp',
+            alt: 'Front of the chassis in a rack, with six powered-on blades in the lower slots and blank panels above',
+            caption: 'In the rack with six blades powered on. The second warm spare was delivered later.'
+          },
+          {
+            src: '/blog/rack-rear.webp',
+            alt: 'Rear of the chassis in a rack, with power, fibre and network cables connected',
+            caption: 'The rear, with power, fibre and network connected'
+          }
+        ]}
+      />
 
       <h3>ESXi and vCenter</h3>
       <p>
