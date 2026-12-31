@@ -1,24 +1,16 @@
-const Navbar_Item = ({ label, link, style, clickEvent }) => {
-  style = style || {
-    overflow: 'hidden',
-    height: '100%',
-    display: 'flex',
-    minWidth: 'max-content',
-    flexShrink: '0',
-    whiteSpace: 'nowrap'
-  }
+//Renders a link when given somewhere to go, otherwise a button
+const Navbar_Item = ({ label, link, clickEvent }) => {
+  const Tag = link ? 'a' : 'button'
 
   return (
-    <>
-      <a
-        className='hover:font-semibold font-normal text-xl transition-all flex place-items-center'
-        href={link ?? null}
-        onClick={clickEvent ?? null}
-        style={style}
-      >
-        {label ?? 'Unlabeled'}
-      </a>
-    </>
+    <Tag
+      className='navbar-item'
+      href={link}
+      type={link ? undefined : 'button'}
+      onClick={clickEvent}
+    >
+      {label ?? 'Unlabeled'}
+    </Tag>
   )
 }
 

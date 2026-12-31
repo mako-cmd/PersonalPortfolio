@@ -1,6 +1,7 @@
 import { Tabs } from "@base-ui/react/tabs";
 import * as React from 'react'
 import { styled } from '@mui/system'
+import IT from './ContentTabs/IT'
 import WebDevelopment from './ContentTabs/WebDevelopment'
 import UnderConstruction from './ContentTabs/UnderConstruction'
 
@@ -15,17 +16,21 @@ let Styled_Tabs = () => {
       defaultValue={1}
     >
       <StyledTabsList>
-        <StyledTab value={1}>Web </StyledTab>
-        <StyledTab value={2}>Electronics</StyledTab>
-        <StyledTab value={3}>Favourites</StyledTab>
+        <StyledTab value={1}>IT</StyledTab>
+        <StyledTab value={2}>Software</StyledTab>
+        <StyledTab value={3}>Electronics</StyledTab>
+        <StyledTab value={4}>Favourites</StyledTab>
       </StyledTabsList>
       <StyledTabPanel value={1}>
-        <WebDevelopment />
+        <IT />
       </StyledTabPanel>
       <StyledTabPanel value={2}>
-        <UnderConstruction />
+        <WebDevelopment />
       </StyledTabPanel>
       <StyledTabPanel value={3}>
+        <UnderConstruction />
+      </StyledTabPanel>
+      <StyledTabPanel value={4}>
         <UnderConstruction />
       </StyledTabPanel>
     </Tabs.Root>
@@ -87,6 +92,12 @@ const StyledTab = styled(Tabs.Tab)`
     opacity: 0.5;
     cursor: not-allowed;
   }
+
+  @media (max-width: 600px) {
+    font-size: 0.8rem;
+    padding: 10px 8px;
+    margin: 6px 2px;
+  }
 `
 
 const StyledTabPanel = styled(Tabs.Panel)`
@@ -113,6 +124,11 @@ const StyledTabsList = styled(Tabs.List)(
   box-shadow: 0px 4px 8px ${
     theme.palette.mode === 'dark' ? grey[900] : grey[200]
   };
+
+  @media (max-width: 600px) {
+    min-width: 0;
+    padding: 0 14px;
+  }
   `
 )
 

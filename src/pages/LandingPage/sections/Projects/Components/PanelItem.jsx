@@ -2,16 +2,20 @@ import { height } from '@mui/system'
 import '/src/pages/LandingPage/styles/landing_global.css'
 import Modal from 'antd/es/modal/Modal'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import ArticleIcon from '@mui/icons-material/Article'
 import LaunchIcon from '@mui/icons-material/Launch'
 import GitHubIcon from '@mui/icons-material/GitHub'
 
 let PanelItem = ({
   imgUrL,
   title,
+  summary,
   description,
   linkToProject,
   color,
   linkToRepo,
+  linkToPost,
   panelWidth,
   panelHeight
 }) => {
@@ -54,10 +58,10 @@ let PanelItem = ({
           style={{ fontFamily: 'system-ui' }}
         >
           <h1 className=' text-xl'>{title ? 'Project: ' + title : ''}</h1>
-          <p className=' font-light'>{description ?? ''}</p>
+          <p className=' font-light'>{summary ?? description ?? ''}</p>
           <br />
           <i className='font-thin'>
-            {linkToProject ? 'Click To Learn More' : ''}
+            {linkToProject || summary ? 'Click To Learn More' : ''}
           </i>
         </p>
       </div>
@@ -67,16 +71,25 @@ let PanelItem = ({
         onCancel={closeModal}
         footer={
           <div className=' w-full flex place-content-center gap-10'>
-            <a
-              className='link-to-project '
-              href={linkToProject}
-              target='_blank'
-            >
-              <LaunchIcon /> Go To Project
-            </a>
-            <a className={'link-to-repo'} href={linkToRepo} target='_blank'>
-              <GitHubIcon /> Go To Repository
-            </a>
+            {linkToProject && (
+              <a
+                className='link-to-project '
+                href={linkToProject}
+                target='_blank'
+              >
+                <LaunchIcon /> Go To Project
+              </a>
+            )}
+            {linkToPost && (
+              <Link className='link-to-project' to={linkToPost}>
+                <ArticleIcon /> Read The Full Story
+              </Link>
+            )}
+            {linkToRepo && (
+              <a className={'link-to-repo'} href={linkToRepo} target='_blank'>
+                <GitHubIcon /> Go To Repository
+              </a>
+            )}
           </div>
         }
         width={'70vw'}

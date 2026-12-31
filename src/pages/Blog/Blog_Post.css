@@ -1,0 +1,265 @@
+.blog-page {
+  min-height: 100vh;
+  padding: 12rem 1rem 5rem;
+}
+
+.blog-post {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 4rem;
+  background-color: white;
+  border-radius: 20px;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #1f2937;
+}
+
+.blog-post h1 {
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: black;
+  text-wrap: balance;
+}
+
+.blog-post .blog-intro {
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.blog-post .blog-date {
+  margin-top: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 8px solid rgba(8, 145, 178, 0.5);
+  font-size: 1rem;
+  color: #4b5563;
+}
+
+.blog-post > img {
+  width: 100%;
+  margin-top: 2rem;
+  border-radius: 10px;
+}
+
+.blog-post h2 {
+  margin-top: 3rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: black;
+  text-wrap: balance;
+}
+
+.blog-post > p,
+.blog-post > ul {
+  margin-top: 1.25rem;
+}
+
+.blog-post ul {
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+
+.blog-post li + li {
+  margin-top: 0.5rem;
+}
+
+.blog-post a {
+  color: #0e7490;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-post a:focus-visible {
+  outline: 2px solid rgb(8, 145, 178);
+  outline-offset: 3px;
+}
+
+.blog-post h3 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.blog-term {
+  text-decoration: underline dotted #0e7490;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: help;
+}
+
+.blog-term:focus-visible {
+  outline: 2px solid rgb(8, 145, 178);
+  outline-offset: 3px;
+}
+
+.blog-post footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #d1d5db;
+}
+
+/* Wide tables scroll on their own instead of stretching the page */
+.blog-table {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+.blog-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-table caption,
+.blog-bars figcaption {
+  padding-bottom: 0.75rem;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.blog-table th,
+.blog-table td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid #d1d5db;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.blog-table th:first-child,
+.blog-table td:first-child {
+  text-align: left;
+}
+
+.blog-table th:last-child,
+.blog-table td:last-child {
+  padding-right: 0;
+}
+
+.blog-table tr.picked {
+  font-weight: 600;
+  color: #0e7490;
+}
+
+/* Tables of words wrap and line up on the left, unlike tables of numbers */
+.blog-table.wordy th,
+.blog-table.wordy td {
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.blog-diagram {
+  max-width: 26rem;
+  margin: 1.75rem auto 0;
+}
+
+.blog-diagram figcaption {
+  padding-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.blog-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.blog-diagram rect {
+  fill: #f3f4f6;
+  stroke: #9ca3af;
+}
+
+.blog-diagram text {
+  font-size: 14px;
+  fill: #111827;
+  text-anchor: middle;
+}
+
+.blog-diagram text.note,
+.blog-diagram text.speed {
+  font-size: 12px;
+  fill: #4b5563;
+}
+
+.blog-diagram path {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.blog-diagram .side-a path {
+  stroke: #0e7490;
+}
+
+.blog-diagram .side-b path {
+  stroke: #c2570c;
+}
+
+.blog-bars {
+  margin-top: 1.75rem;
+}
+
+.blog-bars div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-bars span.bar {
+  display: block;
+  height: 1.5rem;
+  margin-bottom: 0.9rem;
+  background-color: #9ca3af;
+  border-radius: 4px;
+}
+
+.blog-bars span.bar.after {
+  background-color: #0e7490;
+}
+
+@media (max-width: 640px) {
+  .blog-page {
+    padding: 7rem 0.75rem 3rem;
+  }
+
+  .blog-post {
+    padding: 2rem 1.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .blog-post h1 {
+    font-size: 2rem;
+  }
+
+  .blog-post .blog-intro {
+    font-size: 1.125rem;
+  }
+
+  .blog-post h2 {
+    font-size: 1.5rem;
+  }
+
+  .blog-table table {
+    font-size: 0.875rem;
+  }
+
+  .blog-table th,
+  .blog-table td {
+    padding-right: 0.5rem;
+  }
+
+  .blog-table th:first-child,
+  .blog-table td:first-child {
+    white-space: normal;
+  }
+}

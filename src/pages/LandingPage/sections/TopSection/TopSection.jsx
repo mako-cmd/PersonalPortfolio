@@ -1,7 +1,7 @@
 import { Button, Modal } from 'antd'
 import BackgroundAnimation from '../../components/BackgroundAnimation.jsx'
 import '/src/pages/LandingPage/styles/landing_global.css'
-import { useState } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import ContactPhoneOutlinedIcon from '@mui/icons-material/ContactPhoneOutlined'
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
@@ -11,14 +11,14 @@ import GitHubIcon from '@mui/icons-material/GitHub'
 import ConnectWithoutContactIcon from '@mui/icons-material/ConnectWithoutContact'
 
 const TopSection = () => {
-  const [modalIsOpen, setModalIsOpen] = useState(false)
+  const { contactIsOpen, setContactIsOpen } = useOutletContext()
 
   const openModal = () => {
-    setModalIsOpen(true)
+    setContactIsOpen(true)
   }
 
   const closeModal = () => {
-    setModalIsOpen(false)
+    setContactIsOpen(false)
   }
 
   const downloadResume = () => {
@@ -49,7 +49,6 @@ const TopSection = () => {
           <Button
             onClick={openModal}
             type='button'
-            id='contact_btn'
             className='  btn w-80 text-2xl p-10 bg-cyan-600 flex gap-2 place-content-center place-items-center shadow-lg hover:scale-105 backdrop-blur-md active:scale-100'
             style={{
               background: 'rgba(8,145,178,0.5)',
@@ -64,7 +63,6 @@ const TopSection = () => {
           <Button
             onClick={downloadResume}
             type='button'
-            id='contact_btn'
             className='  btn w-80 text-2xl p-10 bg-cyan-600 flex gap-2 place-content-center place-items-center shadow-lg hover:scale-105 backdrop-blur-md active:scale-100'
             style={{
               background: 'rgba(8,145,178,0.5)',
@@ -79,7 +77,7 @@ const TopSection = () => {
         </div>
       </div>
       <Modal
-        open={modalIsOpen}
+        open={contactIsOpen}
         onCancel={closeModal}
         footer={null}
         centered

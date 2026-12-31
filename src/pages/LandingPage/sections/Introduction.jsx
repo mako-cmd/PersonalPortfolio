@@ -25,19 +25,13 @@ const Introduction = () => {
               <div className=' text-lg w-fit flex place-content-start place-items-center overflow-auto  flex-wrap'>
                 Languages:&nbsp;
                 <Skill_Bubble label='PHP' iconSrc='/LanguageLogos/php.png' />
-                <Skill_Bubble label='C' iconSrc='/LanguageLogos/C.png' />
-                <Skill_Bubble label='C++' iconSrc='/LanguageLogos/cpp.png' />
                 <Skill_Bubble
-                  label='C#'
-                  iconSrc='/LanguageLogos/Csharp_Logo.png'
+                  label='Python'
+                  iconSrc='/LanguageLogos/python.svg'
                 />
                 <Skill_Bubble
-                  label='Javascript'
-                  iconSrc='/LanguageLogos/JS_logo.png'
-                />
-                <Skill_Bubble
-                  label='Assembler'
-                  iconSrc='/LanguageLogos/ASM_logo.png'
+                  label='PowerShell'
+                  iconSrc='/LanguageLogos/powershell.svg'
                 />
               </div>
             </p>
@@ -45,16 +39,12 @@ const Introduction = () => {
               <div className=' text-lg w-fit flex place-content-start place-items-center flex-wrap '>
                 Frameworks:&nbsp;
                 <Skill_Bubble
-                  label='Laravel'
-                  iconSrc='/LanguageLogos/Laravel_logo.png'
-                />
-                <Skill_Bubble
                   label='React'
                   iconSrc='/LanguageLogos/React_logo.png'
                 />
                 <Skill_Bubble
-                  label='ASP.NET MVC'
-                  iconSrc='/LanguageLogos/asp_net_logo.png'
+                  label='Laravel'
+                  iconSrc='/LanguageLogos/Laravel_logo.png'
                 />
               </div>
             </p>

@@ -4,6 +4,12 @@ let WebDevelopment = () => {
   return (
     <div className='tab-panel-inner-wrapper '>
       <PanelItem
+        imgUrL='helpdesk.webp'
+        title='Agentic Helpdesk Tool'
+        summary='An AI agent that prepares helpdesk work for a person to approve.'
+        description='A review console that sits on top of a helpdesk ticket queue. An AI agent built on the Claude API reads each ticket, answers questions about it and drafts the next steps: replies, notes and field updates. Nothing is sent or changed until a person approves it, and the agent learns from the corrections. Built with Node.js, SQLite and plain JS. The picture uses sample data.'
+      />
+      <PanelItem
         imgUrL='ToDoList.png'
         title='To Do List V1'
         linkToProject='https://makodev-to-do-list-v1.netlify.app/'

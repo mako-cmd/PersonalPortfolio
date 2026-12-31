@@ -1,101 +1,104 @@
+import { useEffect, useRef } from 'react'
+import './BackgroundAnimation.css'
+
+//Seconds for a wave to move through all of its shapes
+const DURATION = 24
+
+//Each wave morphs between three shapes. A shape is the height of the wave at
+//seven points from left to right, on a 1536 x 900 canvas
+const WAVES = [
+  [
+    [667, 593, 574, 588, 553, 394, 405],
+    [722, 688, 657, 499, 523, 330, 372],
+    [630, 613, 579, 569, 504, 437, 283]
+  ],
+  [
+    [744, 615, 564, 516, 482, 480, 367],
+    [745, 695, 660, 612, 489, 371, 334],
+    [675, 709, 668, 604, 399, 372, 277]
+  ],
+  [
+    [750, 721, 674, 548, 427, 375, 354],
+    [696, 580, 546, 483, 443, 347, 316],
+    [710, 666, 642, 506, 524, 348, 320]
+  ],
+  [
+    [627, 602, 580, 597, 506, 381, 316],
+    [703, 596, 578, 568, 522, 364, 342],
+    [691, 611, 583, 504, 522, 453, 294]
+  ],
+  [
+    [698, 583, 566, 468, 488, 438, 305],
+    [648, 637, 613, 500, 421, 388, 263],
+    [709, 702, 681, 503, 535, 482, 409]
+  ]
+]
+
+const toPath = ([start, curve, a, b, c, d, end]) =>
+  `M0 0 L0 ${start} Q153.6 ${curve} 307.2 ${a} T614.4 ${b} T921.6 ${c} T1228.8 ${d} T1536 ${end} L1536 0 Z`
+
 const BackgroundAnimation = () => {
+  const svgRef = useRef(null)
+
+  //Only animate while on screen, and never for people who prefer less motion
+  useEffect(() => {
+    const svg = svgRef.current
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let onScreen = true
+
+    const update = () => {
+      if (onScreen && !reducedMotion.matches) {
+        svg.unpauseAnimations()
+      } else {
+        svg.pauseAnimations()
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      update()
+    })
+
+    update()
+    observer.observe(svg)
+    reducedMotion.addEventListener('change', update)
+    return () => {
+      observer.disconnect()
+      reducedMotion.removeEventListener('change', update)
+    }
+  }, [])
+
   return (
-    <>
-      <div
-        class='inner absolute z-10 top-0 left-0'
-        style={{
-          width: '100vw',
-          height: '100vh'
-        }}
+    <div className='background-animation' aria-hidden='true'>
+      <svg
+        ref={svgRef}
+        viewBox='0 0 1536 900'
+        preserveAspectRatio='none'
       >
-        <svg
-          style={{
-            margin: 'auto',
-            background: 'inherit',
-            display: 'block',
-            zIndex: '1',
-            position: 'relative'
-          }}
-          width='auto'
-          height='auto'
-          preserveAspectRatio='xMidYMid'
-          viewBox='0 0 auto auto'
-        >
-          <g transform='translate(768,380) scale(1,1) translate(-768,-380)'>
-            <linearGradient
-              id='lg-0.049381895658435315'
-              x1='0'
-              x2='1'
-              y1='0'
-              y2='0'
-            >
-              <stop stop-color='#ffffff' offset='0'></stop>
-              <stop stop-color='#f5fdff' offset='1'></stop>
-            </linearGradient>
-            <path d='' fill='url(#lg-0.049381895658435315)' opacity='0.4'>
+        <linearGradient id='wave-gradient'>
+          <stop className='wave-start' offset='0' />
+          <stop className='wave-end' offset='1' />
+        </linearGradient>
+        {WAVES.map((shapes, index) => {
+          const paths = shapes.map(toPath)
+          return (
+            <path key={index} d={paths[0]} fill='url(#wave-gradient)'>
               <animate
                 attributeName='d'
-                dur='10s'
+                dur={`${DURATION}s`}
+                //A negative start staggers the waves so they never move in step
+                begin={`${(-DURATION / WAVES.length) * index}s`}
                 repeatCount='indefinite'
-                keyTimes='0;0.333;0.667;1'
                 calcMode='spline'
-                keySplines='0.5 0 0.5 1;0.5 0 0.5 1;0.5 0 0.5 1'
-                begin='0s'
-                values='M0 0L 0 667.164462171487Q 153.6 593.1050571801976  307.2 573.9580303069146T 614.4 588.2691510149546T 921.6 552.6661997530884T 1228.8 393.924297552638T 1536 405.14040039240524L 1536 0 Z;M0 0L 0 721.9169344333754Q 153.6 687.8756310758092  307.2 656.797857188428T 614.4 499.4283202898128T 921.6 523.1418771038208T 1228.8 329.9126800915851T 1536 372.2346601517607L 1536 0 Z;M0 0L 0 629.9195250212267Q 153.6 613.0283203275965  307.2 578.7674479978014T 614.4 569.0618345761451T 921.6 503.8880403147238T 1228.8 437.3179377385179T 1536 283.1464135980464L 1536 0 Z;M0 0L 0 667.164462171487Q 153.6 593.1050571801976  307.2 573.9580303069146T 614.4 588.2691510149546T 921.6 552.6661997530884T 1228.8 393.924297552638T 1536 405.14040039240524L 1536 0 Z'
-              ></animate>
-            </path>
-            <path d='' fill='url(#lg-0.049381895658435315)' opacity='0.4'>
-              <animate
-                attributeName='d'
-                dur='10s'
-                repeatCount='indefinite'
                 keyTimes='0;0.333;0.667;1'
-                calcMode='spline'
-                keySplines='0.5 0 0.5 1;0.5 0 0.5 1;0.5 0 0.5 1'
-                begin='-2s'
-                values='M0 0L 0 744.2169757610487Q 153.6 614.9772756248237  307.2 563.7302703942718T 614.4 515.5478643537753T 921.6 482.4652797737839T 1228.8 480.3596776001016T 1536 367.13397747515796L 1536 0 Z;M0 0L 0 745.4233629414111Q 153.6 694.8813766878852  307.2 660.3166986765762T 614.4 612.3145054986448T 921.6 489.25204466358844T 1228.8 370.83044175265434T 1536 334.0201250593687L 1536 0 Z;M0 0L 0 675.3932721710975Q 153.6 708.9051684109917  307.2 667.6390190355709T 614.4 603.7286226145317T 921.6 399.4403893889445T 1228.8 372.234560872632T 1536 276.599302309359L 1536 0 Z;M0 0L 0 744.2169757610487Q 153.6 614.9772756248237  307.2 563.7302703942718T 614.4 515.5478643537753T 921.6 482.4652797737839T 1228.8 480.3596776001016T 1536 367.13397747515796L 1536 0 Z'
-              ></animate>
+                keySplines='0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1'
+                values={[...paths, paths[0]].join(';')}
+              />
             </path>
-            <path d='' fill='url(#lg-0.049381895658435315)' opacity='0.4'>
-              <animate
-                attributeName='d'
-                dur='10s'
-                repeatCount='indefinite'
-                keyTimes='0;0.333;0.667;1'
-                calcMode='spline'
-                keySplines='0.5 0 0.5 1;0.5 0 0.5 1;0.5 0 0.5 1'
-                begin='-4s'
-                values='M0 0L 0 749.9879192082241Q 153.6 721.1569487625115  307.2 674.0666572683806T 614.4 547.64208733253T 921.6 426.7908435204623T 1228.8 374.9535821975971T 1536 353.5102124240236L 1536 0 Z;M0 0L 0 695.5024753946427Q 153.6 580.445494245739  307.2 545.6841838149463T 614.4 483.11538633647945T 921.6 442.77448768494395T 1228.8 346.7433430135066T 1536 315.7485289050093L 1536 0 Z;M0 0L 0 710.2573528885803Q 153.6 666.1310436761725  307.2 642.4548764106512T 614.4 505.6878061713958T 921.6 524.0157972244223T 1228.8 347.50345470962657T 1536 320.3080637327795L 1536 0 Z;M0 0L 0 749.9879192082241Q 153.6 721.1569487625115  307.2 674.0666572683806T 614.4 547.64208733253T 921.6 426.7908435204623T 1228.8 374.9535821975971T 1536 353.5102124240236L 1536 0 Z'
-              ></animate>
-            </path>
-            <path d='' fill='url(#lg-0.049381895658435315)' opacity='0.4'>
-              <animate
-                attributeName='d'
-                dur='10s'
-                repeatCount='indefinite'
-                keyTimes='0;0.333;0.667;1'
-                calcMode='spline'
-                keySplines='0.5 0 0.5 1;0.5 0 0.5 1;0.5 0 0.5 1'
-                begin='-6s'
-                values='M0 0L 0 626.8134513180919Q 153.6 601.7827605408004  307.2 579.8721124768987T 614.4 597.4854980875982T 921.6 505.97300067214303T 1228.8 381.0139568370469T 1536 315.5887727817432L 1536 0 Z;M0 0L 0 702.7931940247785Q 153.6 595.9273250206659  307.2 577.7637928679745T 614.4 567.8317051922902T 921.6 522.1623279425926T 1228.8 363.78950294212336T 1536 342.43929657763283L 1536 0 Z;M0 0L 0 690.7133999830146Q 153.6 611.211286894205  307.2 583.2756991772407T 614.4 503.6745962191415T 921.6 522.4351290911064T 1228.8 452.87689994619495T 1536 293.83552124757995L 1536 0 Z;M0 0L 0 626.8134513180919Q 153.6 601.7827605408004  307.2 579.8721124768987T 614.4 597.4854980875982T 921.6 505.97300067214303T 1228.8 381.0139568370469T 1536 315.5887727817432L 1536 0 Z'
-              ></animate>
-            </path>
-            <path d='' fill='url(#lg-0.049381895658435315)' opacity='0.4'>
-              <animate
-                attributeName='d'
-                dur='10s'
-                repeatCount='indefinite'
-                keyTimes='0;0.333;0.667;1'
-                calcMode='spline'
-                keySplines='0.5 0 0.5 1;0.5 0 0.5 1;0.5 0 0.5 1'
-                begin='-8s'
-                values='M0 0L 0 697.8227012203162Q 153.6 582.6945977909346  307.2 565.9908077154951T 614.4 468.387248697054T 921.6 488.36454396036544T 1228.8 438.39779126911753T 1536 304.67830366019456L 1536 0 Z;M0 0L 0 648.0035066463926Q 153.6 637.3577017469065  307.2 613.4969671046538T 614.4 500.3318111383339T 921.6 420.9947916887848T 1228.8 387.5161430356445T 1536 262.559163001957L 1536 0 Z;M0 0L 0 708.5873334800847Q 153.6 701.7196498377172  307.2 680.5255333495694T 614.4 502.6991920722729T 921.6 535.4967724625769T 1228.8 482.21211005747773T 1536 408.99176400179897L 1536 0 Z;M0 0L 0 697.8227012203162Q 153.6 582.6945977909346  307.2 565.9908077154951T 614.4 468.387248697054T 921.6 488.36454396036544T 1228.8 438.39779126911753T 1536 304.67830366019456L 1536 0 Z'
-              ></animate>
-            </path>
-          </g>
-        </svg>
-      </div>
-    </>
+          )
+        })}
+      </svg>
+    </div>
   )
 }
 

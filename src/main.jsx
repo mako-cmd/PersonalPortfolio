@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import ErrorPage from './pages/ErrorPage/ErrorPage'
 import App from './pages/App/App'
 import Landing_Page from './pages/LandingPage/Landing_Page'
+import Flex_System from './pages/Blog/posts/Flex_System'
 
 const router = createBrowserRouter([
   {
@@ -14,6 +15,10 @@ const router = createBrowserRouter([
       {
         path: '/',
         element: <Landing_Page />
+      },
+      {
+        path: '/blog/flex-system',
+        element: <Flex_System />
       }
     ]
   }
@@ -24,16 +29,3 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <RouterProvider router={router}></RouterProvider>
   </React.StrictMode>
 )
-
-//Smooth anchor link scrolling
-window.addEventListener('load', () => {
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault()
-
-      document.querySelector(this.getAttribute('href')).scrollIntoView({
-        behavior: 'smooth'
-      })
-    })
-  })
-})

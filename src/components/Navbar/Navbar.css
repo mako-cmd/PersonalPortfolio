@@ -1,0 +1,127 @@
+html {
+  scroll-behavior: smooth;
+  /* Keeps section headings clear of the navbar when jumping to them */
+  scroll-padding-top: 6rem;
+}
+
+.navbar {
+  --globe: 4rem;
+  --pad: 1rem;
+  --speed: 350ms;
+
+  position: fixed;
+  z-index: 30;
+  top: 3rem;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  max-width: calc(100vw - 1rem);
+  padding: var(--pad);
+  background-color: white;
+  border-radius: 100px;
+  box-shadow: 0 0 14px 4px rgba(128, 128, 128, 0.29);
+  transition: top var(--speed) ease, padding var(--speed) ease;
+}
+
+.navbar-logo {
+  flex-shrink: 0;
+  border-radius: 100px;
+}
+
+.navbar-logo img {
+  width: var(--globe);
+  height: var(--globe);
+  transition: width var(--speed) ease, height var(--speed) ease;
+}
+
+/* Animating 0fr to 1fr slides the links open to exactly the width they need */
+.navbar-reveal {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-width: 0;
+  transition: grid-template-columns var(--speed) ease;
+}
+
+.navbar-items {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity var(--speed) ease, visibility var(--speed);
+}
+
+.navbar-item {
+  padding: 0.5rem 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  white-space: nowrap;
+  border-radius: 100px;
+  transition: color 150ms ease;
+}
+
+.navbar-item:hover {
+  color: rgb(8, 145, 178);
+}
+
+.navbar-logo:focus-visible,
+.navbar-item:focus-visible {
+  outline: 2px solid rgb(8, 145, 178);
+  outline-offset: -2px;
+}
+
+/* Compact whether open or collapsed, so opening never moves it off the mouse */
+.navbar.scrolled {
+  --globe: 2.75rem;
+  --pad: 0.375rem;
+  top: 1rem;
+}
+
+.navbar.collapsed .navbar-reveal {
+  grid-template-columns: 0fr;
+}
+
+/* Hidden links also have to leave the tab order */
+.navbar.collapsed .navbar-items {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    --globe: 2.75rem;
+    --pad: 0.5rem;
+    top: 1rem;
+  }
+
+  .navbar-item {
+    padding: 0.5rem clamp(0.2rem, 1.8vw, 0.6rem);
+    font-size: clamp(0.875rem, 4.2vw, 1.125rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .navbar,
+  .navbar * {
+    transition: none;
+  }
+}
+
+/* Smallest phones */
+@media (max-width: 350px) {
+  .navbar,
+  .navbar.scrolled {
+    --globe: 2.25rem;
+  }
+
+  .navbar-item {
+    font-size: 0.8125rem;
+    /* No taller than the globe, so it collapses to a circle */
+    padding-block: 0.25rem;
+  }
+}
