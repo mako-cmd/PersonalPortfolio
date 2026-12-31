@@ -32,13 +32,13 @@ const Experience = () => {
       )
     },
     {
-      icon: <TimelineDot dates='Aug 2022 – Sep 2022' />,
+      icon: <TimelineDot dates='Aug 2022' />,
       label: <TimelineLabel link='https://newcold.com/' label='NewCold' />,
       style: itemStyle,
       children: (
         <>
           <TimelineChild
-            date='Aug 2022 – Sep 2022'
+            date='Aug 2022'
             name='Automated Systems Operator (SCADA)'
             description='I kept the automation running in a highly automated cold store by finding and fixing hardware and software faults. When a repair needed a long shutdown, I changed the operating parameters so the rest of the system could keep working.'
           />
@@ -52,14 +52,9 @@ const Experience = () => {
       children: (
         <>
           <TimelineChild
-            date='Oct 2022 – Feb 2023'
-            name='Software Engineering Intern'
-            description='I joined with no web development experience. By the end of the internship I was building web applications in C# and PHP/Laravel, and I was offered a full-time position.'
-          />
-          <TimelineChild
-            date='Feb 2023 – Dec 2023'
-            name='Software Engineer'
-            description='I built financial systems, including a microfinance management platform and an ERP. I worked with clients to map their accounting requirements into workflows, then turned those into software. I moved to part-time in March 2023.'
+            date='Oct 2022 – Dec 2023'
+            name='Software Developer'
+            description='I joined with no web development experience and learned on the job, building web applications in C# and PHP/Laravel. I built financial systems, including a microfinance management platform and an ERP. I worked with clients to map their accounting requirements into workflows, then turned those into software. I moved to part-time in March 2023.'
           />
         </>
       )
@@ -72,12 +67,12 @@ const Experience = () => {
         <>
           <TimelineChild
             date='Jun 2023 – Oct 2024'
-            name='Systems Engineer (Contract)'
+            name='Computer Network and Systems Engineer (Contract)'
             description='I managed backup systems for clients and deployed backup software and hardware from Dell, HPE, Pure Storage and Quantum. I wrote PowerShell and Bash tools that automated backup tasks and raised an alert when a backup failed.'
           />
           <TimelineChild
             date='Oct 2024 – Aug 2026'
-            name='Systems Engineer'
+            name='Computer Network and Systems Engineer'
             description='I looked after a private cloud and provided Level 3 support for infrastructure incidents. I led the move from SolarWinds to a monitoring stack built on Zabbix, Grafana and Prometheus, which saved more than $10,000 a year in licensing. I also automated routine maintenance with Power Automate, scheduled scripts and GitHub Actions.'
           />
         </>
